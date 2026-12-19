@@ -12,10 +12,10 @@ interface ParetoFrontierTabProps {
 }
 
 const CHART_W = 720;
-const CHART_H = 370;
+const CHART_H = 380;
 const M_LEFT = 58;
 const M_RIGHT = 26;
-const M_TOP = 24;
+const M_TOP = 38;
 const M_BOTTOM = 46;
 
 const M_COLORS: Record<number, string> = {
@@ -369,16 +369,28 @@ export const ParetoFrontierTab: React.FC<ParetoFrontierTabProps> = ({
                       strokeWidth="1.2"
                     />
                     {isRec && (
-                      <text
-                        x={cx + 8}
-                        y={cy - 10}
-                        fill="#34d399"
-                        fontSize="10"
-                        fontWeight="700"
-                        className="mono"
-                      >
-                        SLA Best (M={pt.m}, ef={pt.ef_search})
-                      </text>
+                      <g className="pointer-none">
+                        <rect
+                          x={cx + 10}
+                          y={Math.max(6, cy - 26)}
+                          width="150"
+                          height="18"
+                          rx="5"
+                          fill="#052e22"
+                          stroke="#34d399"
+                          strokeWidth="1"
+                        />
+                        <text
+                          x={cx + 18}
+                          y={Math.max(18, cy - 14)}
+                          fill="#34d399"
+                          fontSize="9.8"
+                          fontWeight="700"
+                          className="mono"
+                        >
+                          SLA Best (M={pt.m}, ef={pt.ef_search})
+                        </text>
+                      </g>
                     )}
                   </g>
                 );
